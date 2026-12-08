@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter III · Mark Twain · 370 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter III extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter III</h2>
+      <p>Then her conscience reproached her, and she yearned to say something kind and loving; but she judged that this would be construed into a confession that she had been in the wrong, and discipline forbade that. So she kept silence, and went about her affairs with a troubled heart. Tom sulked in a corner and exalted his woes. He knew that in her heart his aunt was on her knees to him, and he was morosely gratified by the consciousness of it. He would hang out no signals, he would take notice of none. He knew that a yearning glance fell upon him, now and then, through a film of tears, but he refused recognition of it. He pictured himself lying sick unto death and his aunt bending over him beseeching one little forgiving word, but he would turn his face to the wall, and die with that word unsaid. Ah, how would she feel then? And he pictured himself brought home from the river, dead, with his curls all wet, and his sore heart at rest. How she would throw herself upon him, and how her tears would fall like rain, and her lips pray God to give her back her boy and she would never, never abuse him any more! But he would lie there cold and white and make no sign—a poor little sufferer, whose griefs were at an end. He so worked upon his feelings with the pathos of these dreams, that he had to keep swallowing, he was so like to choke; and his eyes swam in a blur of water, which overflowed when he winked, and ran down and trickled from the end of his nose. And such a luxury to him was this petting of his sorrows, that he could not bear to have any worldly cheeriness or any grating delight intrude upon it; it was too sacred for such contact; and so, presently, when his cousin Mary danced in, all alive with the joy of seeing home again after an age-long visit of one week to the country, he got up and moved in clouds and darkness out at one door as she brought song and sunshine in at the other.</p>
+      <p class="src">Source: Chapter III, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 370 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  { n: 1, skill: 0, stem: "Which statement best expresses the central focus of the passage?",
+    options: ["Tom and his aunt are permanently alienated because neither is willing to apologize for a past mistake.",
+      "Tom derives perverse satisfaction from nursing his grievances and imagining his aunt’s remorse, even as she silently regrets her severity.",
+      "Aunt Polly’s strict devotion to household discipline prevents her from feeling any genuine affection toward Tom.",
+      "Mary’s lively return from the country abruptly cures Tom of his melancholy and restores harmony to the household."],
+    answer: 1,
+    explanation: "The passage centers on the silent emotional standoff between Aunt Polly’s repressed guilt and Tom’s self-indulgent daydreams of her remorse. Neither permanent estrangement nor an abrupt reconciliation takes place in the extract." },
+  { n: 2, skill: 0, stem: "Which title would best suit this extract as a standalone character study?",
+    options: ["The Triumph of Household Discipline",
+      "A Long-Awaited Homecoming",
+      "The Luxury of Nursed Sorrow",
+      "An Unforgiving Family Feud"],
+    answer: 2,
+    explanation: "Throughout the passage, Tom savors and amplifies his hurt feelings as a “sacred” comfort rather than seeking peace. The other titles either isolate minor details or misrepresent Aunt Polly’s troubled regret as open hostility." },
+  { n: 3, skill: 1, stem: "According to the passage, why does Aunt Polly refrain from speaking tenderly to Tom?",
+    options: ["She fears that doing so would look like an admission of fault and undermine her authority.",
+      "She is convinced that Tom’s tears are insincere and meant only to manipulate her.",
+      "She is too preoccupied with her household chores to notice Tom sulking in the corner.",
+      "She expects Mary’s imminent arrival to cheer Tom up without any intervention from her."],
+    answer: 0,
+    explanation: "The opening sentence states explicitly that Aunt Polly judged kind words “would be construed into a confession that she had been in the wrong, and discipline forbade that.” Her restraint stems from concern for authority, not indifference." },
+  { n: 4, skill: 1, stem: "What specific physical reaction results from Tom’s daydreams about his own death?",
+    options: ["He becomes too weak to leave his corner when Mary enters the room.",
+      "He trembles violently and turns as pale as the corpse he imagines himself to be.",
+      "He buries his face against the wall so that his aunt cannot see him crying.",
+      "He has to swallow repeatedly to keep from choking, and tears overflow down his nose."],
+    answer: 3,
+    explanation: "Twain writes that Tom “so worked upon his feelings with the pathos of these dreams” that he had to keep swallowing while real tears overflowed and trickled from his nose. The other options confuse his imagined death scenes with his actual actions." },
+  { n: 5, skill: 2, stem: "Based on the passage, what can be inferred about Tom’s attitude toward his aunt’s unspoken remorse?",
+    options: ["He is genuinely relieved that she regrets punishing him, though he is too shy to say so.",
+      "He feels triumphantly empowered by her quiet guilt and deliberately withholds acknowledgment to prolong her distress.",
+      "He fails to recognize her sadness because he is completely absorbed in his own misery.",
+      "He worries that her silence means she plans to punish him more harshly later."],
+    answer: 1,
+    explanation: "Because Tom knows his aunt is inwardly “on her knees to him” and consciously refuses recognition of her tearful glances, his sulking acts as a deliberate power play. Knowing she suffers remorse makes him “morosely gratified.”" },
+  { n: 6, skill: 2, stem: "What does Tom’s reaction to Cousin Mary’s entrance imply about the nature of his grief?",
+    options: ["His sorrow is fragile and self-indulgent, relying on a gloomy atmosphere to sustain itself.",
+      "He resents Mary personally because Aunt Polly favors her over him.",
+      "His grief is so overwhelming that he cannot bear to witness anyone else’s happiness out of envy.",
+      "He leaves the room mainly so that Mary will ask Aunt Polly what made him so upset."],
+    answer: 0,
+    explanation: "Tom retreats from Mary’s “song and sunshine” because he cannot bear having “worldly cheeriness” intrude on the “luxury” of “petting of his sorrows.” This suggests his grief is a carefully cultivated mood rather than inescapable despair." },
+  { n: 7, skill: 3, stem: "In the opening sentence (“she judged that this would be construed into a confession”), the word “construed” most nearly means:",
+    options: ["magnified",
+      "concealed",
+      "softened",
+      "interpreted"],
+    answer: 3,
+    explanation: "To construe an action is to interpret or understand it in a particular way; Aunt Polly fears that speaking gently will be read as an admission of guilt. None of the other choices accurately captures the act of assigning meaning." },
+  { n: 8, skill: 3, stem: "In the clause “He so worked upon his feelings with the pathos of these dreams,” the word “pathos” most nearly refers to:",
+    options: ["frightening realism",
+      "pitiful sadness",
+      "sudden clarity",
+      "bitter resentment"],
+    answer: 1,
+    explanation: "Pathos denotes a quality that evokes pity, sorrow, or tender sympathy, which explains why Tom’s imagined deathbed scenes move him to tears. The fantasies are melodramatically tragic rather than terrifying or resentful." },
+  { n: 9, skill: 4, stem: "Which pair of adjectives best describes the narrator’s tone toward Tom throughout his daydreams?",
+    options: ["Indignant and judgmental",
+      "Detached and clinical",
+      "Gently ironic and amused",
+      "Deeply mournful and sympathetic"],
+    answer: 2,
+    explanation: "By describing a boy’s temporary sulk in grand, theatrical phrases—such as “exalted his woes” and “petting of his sorrows”—the narrator affectionately mocks Tom’s melodrama. The tone is playfully ironic rather than genuinely mournful or harsh." },
+  { n: 10, skill: 4, stem: "Why does the narrator describe Mary’s trip as “an age-long visit of one week to the country”?",
+    options: ["To highlight Mary’s habit of exaggerating her adventures to impress Tom",
+      "To emphasize through humorous contrast how swiftly time passes when Tom is unhappy",
+      "To suggest that Aunt Polly neglected Mary during her absence from home",
+      "To poke fun at the exaggerated scale of children’s emotions, where brief events feel monumental"],
+    answer: 3,
+    explanation: "Pairing “age-long” with “one week” uses deliberate hyperbole to mirror the oversized scale of youthful feelings in the household. Just as a single week away feels immense to Mary, a passing slight feels fatal to Tom." },
+  { n: 11, skill: 5, stem: "How does the rhetorical question “Ah, how would she feel then?” function within the structure of the passage?",
+    options: ["It signals a shift from Tom’s first daydream of lingering illness to an even more dramatic fantasy of his drowning.",
+      "It marks the moment when Aunt Polly finally realizes the full depth of Tom’s suffering.",
+      "It introduces the narrator’s direct moral warning to readers about the dangers of stubborn pride.",
+      "It transitions the scene from Tom’s internal thoughts to his spoken conversation with Mary."],
+    answer: 0,
+    explanation: "Placed directly between Tom’s two morbid scenarios, the question voices his eager anticipation of his aunt’s regret and propels him into an even more theatrical fantasy—being brought home drowned—to intensify her imagined grief." },
+  { n: 12, skill: 5, stem: "What is the structural role of the final sentence (“And such a luxury... at the other”) in relation to the passage as a whole?",
+    options: ["It resolves Aunt Polly’s inner conflict by showing that she welcomes Mary as a peacemaker.",
+      "It provides a sudden flashback that explains why Tom was sulking in the corner earlier.",
+      "It shifts the focus from Tom’s internal fantasies back to his surroundings, framing his exit against Mary’s cheerfulness.",
+      "It foreshadows an escalating rivalry between Tom and Mary for Aunt Polly’s affection."],
+    answer: 2,
+    explanation: "After immersing the reader in Tom’s escalating daydreams and physical tears, the final sentence pivots outward to the doorway, using the sharp antithesis of “clouds and darkness” versus “song and sunshine” to close the episode with comic contrast." }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>
